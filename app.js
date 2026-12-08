@@ -360,7 +360,7 @@ function showContent() {
 
 find("period").addEventListener("change", () => { if (site) dashboard(); });
 find("print-report").addEventListener("click", () => window.print());
-const schoolOrigin = "https://talkhak-school.mutedbarge5.chatgpt.site";
+const schoolOrigin = "https://talkhak-school-office.vercel.app";
 async function loadPublicData() {
   const origins = location.origin === schoolOrigin || location.hostname.endsWith(".github.io")
     ? [schoolOrigin] : [location.origin, schoolOrigin];
@@ -388,6 +388,6 @@ loadPublicData()
     find("people-count").textContent = message;
     find("contact-grid").replaceChildren(element("p", message));
     if (location.origin !== schoolOrigin) {
-      find("people-count").append(" ", externalLink("دیدن فهرست در وب‌سایت مکتب", schoolOrigin + "/#supporters"));
+      find("people-count").append(" ", externalLink("دیدن فهرست در وب‌سایت مکتب", "https://salikkamal.github.io/talkhak-school/#supporters"));
     }
   });
