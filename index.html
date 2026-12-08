@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="حامیان مکتب تلخک شیخ‌علی در دایکندی، راه‌های هماهنگی کمک‌های مردمی، فهرست حامیان و گزارش‌های پروژه.">
+  <link rel="icon" href="/school-logo.jpg">
+  <title>حامیان مکتب تلخک شیخ‌علی</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  <div class="demo-banner">ارقام مالی، اطلاعیه‌ها و گزارش‌ها برای نمایش نمونه‌اند.</div>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="identity" href="#main">
+        <img class="brand-mark" src="/school-logo.jpg" alt="" width="43" height="43">
+        <span>حامیان مکتب تلخک شیخ‌علی<small>سنگ‌تخت و بندر، دایکندی</small></span>
+      </a>
+      <nav aria-label="بخش‌های وب‌سایت">
+        <a href="#updates">اطلاعیه‌ها</a>
+        <a href="#contacts">هماهنگی کمک‌ها</a>
+        <a href="#finance">امور مالی</a>
+        <a href="#supporters">حامیان</a>
+        <a href="#reports">گزارش‌ها</a>
+        <a href="/admin">مدیریت</a>
+        <a class="facebook" href="https://www.facebook.com/profile.php?id=61566679610174" target="_blank" rel="noopener noreferrer" aria-label="صفحهٔ فیسبوک حامیان لیسه تلخک شیخعلی" title="فیسبوک حامیان لیسه"><span aria-hidden="true">f</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="wrap hero-content">
+        <div>
+          <p class="eyebrow">پروژهٔ مردمی اعمار مکتب</p>
+          <h1 id="project-title">مکتب تلخک<br>شیخ‌علی</h1>
+          <p class="hero-copy">مردم تلخک شیخ‌علی و هم‌وطنان ما در سراسر جهان برای ساختن صنف‌های درسی در دایکندی دست به دست هم داده‌اند.</p>
+          <div class="hero-actions"><a class="button light-button" href="#contacts">هماهنگی برای کمک</a><a class="hero-link" href="#supporters">آشنایی با حامیان</a></div>
+        </div>
+        <a class="cover-link" href="https://www.facebook.com/photo/?fbid=122093036996555987&amp;set=a.122093037032555987" target="_blank" rel="noopener noreferrer">
+          <img class="school-art" src="/school.jpg?v=facebook-2026" width="960" height="640" alt="دیدن عکس کاور حامیان مکتب تلخک شیخ‌علی در فیسبوک" fetchpriority="high">
+        </a>
+      </div>
+    </section>
+
+    <section id="contacts" class="section wrap" aria-labelledby="contacts-title">
+      <div class="section-heading with-control">
+        <div><h2 id="contacts-title">هماهنگ‌کنندگان کمک‌ها</h2><p>برای هماهنگی، با نمایندهٔ کشور خود تماس بگیرید. شماره‌ها از اطلاعیه‌های پروژه گرفته شده‌اند.</p></div>
+        <label>کشور<select id="country"><option value="">همهٔ کشورها</option></select></label>
+      </div>
+      <div class="contact-grid" id="contact-grid"></div>
+      <p class="note">پیش از فرستادن کمک، مشخصات دریافت‌کننده را از <a href="https://www.facebook.com/profile.php?id=61566679610174" target="_blank" rel="noopener noreferrer">صفحهٔ فیسبوک حامیان لیسه</a> تأیید کنید.</p>
+    </section>
+
+    <section class="community-section" id="supporters" aria-labelledby="supporters-title">
+      <div class="section wrap">
+        <div class="section-heading"><h2 id="supporters-title">فهرست حامیان مکتب</h2></div>
+        <div class="directory-tools">
+          <label>جست‌وجوی حامیان<input type="search" id="person-search" placeholder="نام، نقش یا محل" autocomplete="off"></label>
+          <label>کشور<select id="person-place"><option value="">همهٔ کشورها</option></select></label>
+          <label id="province-control" hidden>ولایت و منطقه<select id="person-province" disabled><option value="">همهٔ ولایت‌ها و منطقه‌ها</option></select></label>
+          <label>ترتیب نمایش<select id="person-order">
+            <option value="country">کشور</option>
+            <option value="name">حروف الفبا</option>
+            <option value="province" hidden disabled>ولایت</option>
+            <option value="amount">مبلغ همکاری</option>
+            <option value="date">زمان همکاری</option>
+          </select></label>
+          <p id="people-count" role="status"></p>
+        </div>
+        <p id="directory-note" class="note" hidden></p>
+        <ul class="people-grid" id="supporter-list"></ul>
+        <button class="button outline-button" id="more-people" type="button" hidden>نمایش حامیان بیشتر</button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="updates" aria-labelledby="updates-title">
+      <div class="section-heading"><h2 id="updates-title">اطلاعیه‌ها</h2></div>
+      <div class="announcements" id="announcement-list"><p id="load-message" role="status">در حال دریافت اطلاعیه‌ها و حساب‌ها…</p></div>
+    </section>
+
+    <section class="section finance-section" id="finance" aria-labelledby="finance-title">
+      <div class="wrap">
+        <div class="section-heading with-control">
+          <div><h2 id="finance-title">داشبورد مالی</h2><p>تمام مبالغ به افغانی‌اند و به داده‌های نمونه تعلق دارند.</p></div>
+          <label for="period">دورهٔ گزارش<select id="period">
+            <option value="all">همهٔ دوره‌ها</option>
+          </select></label>
+        </div>
+        <div class="metrics" id="metrics" aria-live="polite">
+          <div class="metric"><span>کمک نقدی دریافت‌شده</span><strong id="received"></strong></div>
+          <div class="metric"><span>مصارف پرداخت‌شده</span><strong id="spent"></strong></div>
+          <div class="metric primary-metric"><span>ماندهٔ نقدی پایان دوره</span><strong id="balance"></strong></div>
+          <div class="metric"><span>وعدهٔ کمک ثبت‌شده در دوره</span><strong id="pledged"></strong></div>
+        </div>
+        <div class="finance-details">
+          <div class="panel">
+            <h3>مصارف به تفکیک دسته</h3>
+            <ul class="expense-list" id="expenses"></ul>
+          </div>
+          <div class="panel">
+            <h3>جریان پول در دوره</h3>
+            <dl class="cash-breakdown">
+              <div><dt>ماندهٔ آغاز دوره</dt><dd id="opening"></dd></div>
+              <div><dt>کمک‌های دریافت‌شده در دوره</dt><dd id="flow-in"></dd></div>
+              <div><dt>مصارف پرداخت‌شده در دوره</dt><dd id="flow-out"></dd></div>
+              <div><dt>ماندهٔ پایان دوره</dt><dd id="closing"></dd></div>
+            </dl>
+            <p class="note">کمک‌های غیرنقدی و وعده‌های پرداخت در ماندهٔ نقدی حساب نمی‌شوند.</p>
+          </div>
+        </div>
+        <div class="panel ledger">
+          <h3>ثبت نمونهٔ کمک‌ها و مصارف</h3>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="جدول کمک‌ها و مصارف">
+            <table>
+              <thead><tr><th scope="col">تاریخ</th><th scope="col">شرح</th><th scope="col">نوع</th><th scope="col">مبلغ</th></tr></thead>
+              <tbody id="ledger-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reports-section" id="reports" aria-labelledby="reports-title">
+      <div class="wrap">
+        <div class="section-heading"><h2 id="reports-title">گزارش‌ها</h2><p>خلاصهٔ مالی و پیشرفت کار برای هر دوره.</p></div>
+        <div class="report-list" id="report-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap">حامیان مکتب تلخک شیخ‌علی <span>سنگ‌تخت و بندر، دایکندی</span></div></footer>
+  <dialog id="profile-dialog" aria-labelledby="profile-name">
+    <form method="dialog" class="profile-close"><button type="submit" class="text-button" autofocus>بستن</button></form>
+    <div id="profile-content"></div>
+  </dialog>
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <div class="report-dialog-content">
+      <div class="dialog-bar"><h2 id="report-title"></h2><form method="dialog"><button type="submit" class="text-button" autofocus>بستن</button></form></div>
+      <p class="report-notice">گزارش نمونهٔ حامیان مکتب تلخک شیخ‌علی</p>
+      <p id="report-period" class="note"></p>
+      <p id="report-description"></p>
+      <dl class="cash-breakdown" id="report-figures"></dl>
+      <button type="button" class="button outline-button" id="print-report">چاپ یا ذخیره به PDF</button>
+    </div>
+  </dialog>
+</body>
+</html>
