@@ -130,7 +130,7 @@ function portrait(person) {
     const image = element("img");
     image.alt = "";
     image.loading = "lazy";
-    image.src = person.portrait;
+    image.src = new URL(person.portrait, schoolOrigin).href;
     image.addEventListener("error", () => image.remove());
     frame.append(image);
   }
@@ -362,7 +362,8 @@ find("period").addEventListener("change", () => { if (site) dashboard(); });
 find("print-report").addEventListener("click", () => window.print());
 const schoolOrigin = "https://talkhak-school.mutedbarge5.chatgpt.site";
 async function loadPublicData() {
-  const origins = location.origin === schoolOrigin ? [location.origin] : [location.origin, schoolOrigin];
+  const origins = location.origin === schoolOrigin || location.hostname.endsWith(".github.io")
+    ? [schoolOrigin] : [location.origin, schoolOrigin];
   for (const origin of origins) {
     try {
       const response = await fetch(origin + "/api/public", { credentials: "same-origin", cache: "no-store" });
